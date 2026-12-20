@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Any, cast
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy import ColumnElement, func, or_, select
@@ -114,10 +114,10 @@ async def _active_duplicate(
         ),
         or_(AcademicMemory.expires_at.is_(None), AcademicMemory.expires_at > now),
     )
-    return cast(
-        AcademicMemory | None,
-        await db.scalar(stmt.order_by(AcademicMemory.created_at.desc()).limit(1)),
+    memory: AcademicMemory | None = await db.scalar(
+        stmt.order_by(AcademicMemory.created_at.desc()).limit(1)
     )
+    return memory
 
 
 async def create_memory(

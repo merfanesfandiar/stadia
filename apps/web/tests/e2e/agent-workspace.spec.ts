@@ -479,21 +479,25 @@ test.describe("agent workspace", () => {
     // summary between the actionability check and the pointer event, and a
     // missed click must not read as "the element does not expand".
     const summary = first.locator("summary");
+    const bodyText = first.locator("pre");
+    const hasPre = (await bodyText.count()) > 0;
+    // Open the disclosure and assert its body in the same retry loop. A late
+    // refresh can re-render the artifact list and collapse it again between
+    // opening and asserting, which must retry rather than fail spuriously.
     await expect(async () => {
       if ((await first.getAttribute("open")) === null) {
         await summary.click();
       }
       expect(await first.getAttribute("open")).not.toBeNull();
+      if (hasPre) {
+        await expect(bodyText.first()).toBeVisible();
+        await expect(bodyText.first()).not.toBeEmpty();
+      } else {
+        // Dynamic UI path: the registered renderer drew structured blocks, and
+        // the runtime's own envelope describes the artifact's type.
+        await expect(first.getByText(/Artifact type:/)).toBeVisible();
+      }
     }).toPass({ timeout: 15_000 });
-    const bodyText = first.locator("pre");
-    if (await bodyText.count()) {
-      await expect(bodyText.first()).toBeVisible();
-      await expect(bodyText.first()).not.toBeEmpty();
-    } else {
-      // Dynamic UI path: the registered renderer drew structured blocks, and
-      // the runtime's own envelope describes the artifact's type.
-      await expect(first.getByText(/Artifact type:/)).toBeVisible();
-    }
 
     // Download hands the exact content the API returned to the browser.
     const downloadPromise = page.waitForEvent("download");

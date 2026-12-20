@@ -33,7 +33,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
-from typing import Any, Final, cast
+from typing import Any, Final
 from uuid import UUID, uuid4
 
 from sqlalchemy import func, select, update
@@ -242,7 +242,8 @@ async def latest_run(assignment_id: UUID, db: AsyncSession) -> AgentRun | None:
         .order_by(AgentRun.created_at.desc())
         .limit(1)
     )
-    return cast("AgentRun | None", await db.scalar(stmt))
+    run: AgentRun | None = await db.scalar(stmt)
+    return run
 
 
 async def load_owned_run_by_id(run_id: UUID, user_id: UUID, db: AsyncSession) -> AgentRun:
@@ -353,7 +354,8 @@ async def active_run(assignment_id: UUID, db: AsyncSession) -> AgentRun | None:
         .order_by(AgentRun.created_at.desc())
         .limit(1)
     )
-    return cast("AgentRun | None", await db.scalar(stmt))
+    run: AgentRun | None = await db.scalar(stmt)
+    return run
 
 
 async def count_runs(assignment_id: UUID, db: AsyncSession) -> int:
@@ -370,7 +372,8 @@ async def find_idempotent_run(assignment_id: UUID, key: str, db: AsyncSession) -
     stmt = select(AgentRun).where(
         AgentRun.assignment_id == assignment_id, AgentRun.idempotency_key == key
     )
-    return cast("AgentRun | None", await db.scalar(stmt))
+    run: AgentRun | None = await db.scalar(stmt)
+    return run
 
 
 # ---------------------------------------------------------------------------
@@ -453,7 +456,8 @@ async def _task_nodes(db: AsyncSession, plan: AcademicWorkPlan) -> tuple[TaskNod
 
 async def _workspace_for(db: AsyncSession, run: AgentRun) -> UUID | None:
     stmt = select(Assignment.workspace_id).where(Assignment.id == run.assignment_id)
-    return cast("UUID | None", await db.scalar(stmt))
+    workspace_id: UUID | None = await db.scalar(stmt)
+    return workspace_id
 
 
 async def _audit_run(
@@ -1224,7 +1228,8 @@ async def pending_checkpoint(run: AgentRun, db: AsyncSession) -> AgentCheckpoint
         .order_by(AgentCheckpoint.requested_at.desc())
         .limit(1)
     )
-    return cast("AgentCheckpoint | None", await db.scalar(stmt))
+    checkpoint: AgentCheckpoint | None = await db.scalar(stmt)
+    return checkpoint
 
 
 async def resolve_checkpoint(
@@ -1702,7 +1707,8 @@ async def execute_run(
 
 async def _task_by_key(db: AsyncSession, plan_id: UUID, key: str) -> PlanTask | None:
     stmt = select(PlanTask).where(PlanTask.plan_id == plan_id, PlanTask.key == key)
-    return cast("PlanTask | None", await db.scalar(stmt))
+    task: PlanTask | None = await db.scalar(stmt)
+    return task
 
 
 def _has_unfinished(nodes: Sequence[TaskNode]) -> bool:
