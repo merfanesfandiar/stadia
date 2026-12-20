@@ -7,7 +7,7 @@ the readiness columns on ``assignments``.
 
 Every added column is created nullable, backfilled, and only then tightened to
 NOT NULL. ``op.batch_alter_table`` is used on purpose: SQLite cannot ALTER a
-column's nullability in place, and StudyOS supports SQLite for local development.
+column's nullability in place, and Stadia supports SQLite for local development.
 """
 
 from collections.abc import Sequence

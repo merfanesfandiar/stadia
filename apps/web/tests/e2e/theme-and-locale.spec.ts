@@ -13,8 +13,8 @@ import { Browser, BrowserContext, Page, expect, test } from "@playwright/test";
  * a claim about the app shell, not about the data layer.
  */
 
-const THEME_KEY = "studyos.theme";
-const LOCALE_KEY = "studyos.locale";
+const THEME_KEY = "stadia.theme";
+const LOCALE_KEY = "stadia.locale";
 
 /**
  * Seed the stored preferences before any page script runs.

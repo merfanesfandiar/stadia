@@ -51,7 +51,7 @@ ABSTENTION_TEXT = (
     "Upload or ingest the relevant source, or ask about material already indexed."
 )
 
-SYSTEM_PROMPT = """You are StudyOS's academic retrieval assistant.
+SYSTEM_PROMPT = """You are Stadia's academic retrieval assistant.
 
 Rules:
 1. Answer only from the numbered evidence below. Do not use outside knowledge

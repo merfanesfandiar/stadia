@@ -79,7 +79,7 @@ def build_verification_ui(
             "title": f"Verification: {verdict}",
             "text": (
                 f"{completion_percentage}% of applicable checks verified. "
-                "This is StudyOS's own verification, not an instructor grade."
+                "This is Stadia's own verification, not an instructor grade."
             ),
         },
         {"type": "progress", "label": "Checks verified", "value": completion_percentage},

@@ -12,7 +12,7 @@ import { renderWithPreferences } from "./render";
 
 afterEach(() => {
   cleanup();
-  window.localStorage.removeItem("studyos.locale");
+  window.localStorage.removeItem("stadia.locale");
 });
 
 describe("(app) error boundary", () => {
@@ -33,7 +33,7 @@ describe("(app) error boundary", () => {
   });
 
   it("speaks Persian to a Persian reader", () => {
-    window.localStorage.setItem("studyos.locale", "fa");
+    window.localStorage.setItem("stadia.locale", "fa");
     renderWithPreferences(<ErrorBoundary error={new Error("boom")} retry={() => {}} />);
 
     expect(screen.getByRole("heading", { name: "خطایی رخ داد" })).toBeInTheDocument();

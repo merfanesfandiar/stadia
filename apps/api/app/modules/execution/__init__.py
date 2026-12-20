@@ -1,6 +1,6 @@
 """Phase 7: the secure execution environment.
 
-This package is the only place in StudyOS where untrusted code runs. It is built
+This package is the only place in Stadia where untrusted code runs. It is built
 around one refusal: there is no code path that executes a workload on the host.
 Every execution is handed to a :class:`~app.modules.execution.backends.base.SandboxBackend`,
 and the default backend is ``disabled`` — it rejects jobs rather than run them.

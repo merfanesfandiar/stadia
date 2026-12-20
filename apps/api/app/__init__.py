@@ -1,1 +1,1 @@
-"""StudyOS Phase 1 API package."""
+"""Stadia Phase 1 API package."""

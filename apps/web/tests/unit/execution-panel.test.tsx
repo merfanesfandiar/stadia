@@ -327,10 +327,10 @@ describe("ExecutionPanel", () => {
 
   it("renders Persian labels when the locale is Persian", async () => {
     route(baseHandlers());
-    window.localStorage.setItem("studyos.locale", "fa");
+    window.localStorage.setItem("stadia.locale", "fa");
     renderPanel();
 
     expect(await screen.findByRole("button", { name: "اجرا" })).toBeInTheDocument();
-    window.localStorage.removeItem("studyos.locale");
+    window.localStorage.removeItem("stadia.locale");
   });
 });

@@ -11,8 +11,8 @@
 export const THEMES = ["light", "dark", "system"] as const;
 export type Theme = (typeof THEMES)[number];
 
-export const THEME_STORAGE_KEY = "studyos.theme";
-export const LOCALE_STORAGE_KEY = "studyos.locale";
+export const THEME_STORAGE_KEY = "stadia.theme";
+export const LOCALE_STORAGE_KEY = "stadia.locale";
 
 export const isTheme = (value: unknown): value is Theme =>
   typeof value === "string" && (THEMES as readonly string[]).includes(value);

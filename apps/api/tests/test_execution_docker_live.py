@@ -1,6 +1,6 @@
 """The one test that runs a real container, skipped unless a daemon is present.
 
-Set ``STUDYOS_EXECUTION_DOCKER=1`` to run it. It is kept out of the default suite
+Set ``STADIA_EXECUTION_DOCKER=1`` to run it. It is kept out of the default suite
 because a build machine without a Docker daemon (and without the pinned image
 cached) should not fail a pull request. When it does run, it proves the isolation
 is not only in the command line: a program with no network and a read-only root
@@ -17,8 +17,8 @@ from app.modules.execution.backends.base import SandboxFile, SandboxSpec
 from app.modules.execution.backends.docker import DockerSandboxBackend
 
 pytestmark = pytest.mark.skipif(
-    os.environ.get("STUDYOS_EXECUTION_DOCKER") != "1",
-    reason="Set STUDYOS_EXECUTION_DOCKER=1 with a running daemon to run live sandbox tests.",
+    os.environ.get("STADIA_EXECUTION_DOCKER") != "1",
+    reason="Set STADIA_EXECUTION_DOCKER=1 with a running daemon to run live sandbox tests.",
 )
 
 

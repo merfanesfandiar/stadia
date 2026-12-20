@@ -189,7 +189,7 @@ async def run(arguments: argparse.Namespace) -> list[dict[str, Any]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train and evaluate StudyOS ML models.")
+    parser = argparse.ArgumentParser(description="Train and evaluate Stadia ML models.")
     parser.add_argument(
         "--workspace-id", required=True, help="Workspace whose outcomes to learn from."
     )

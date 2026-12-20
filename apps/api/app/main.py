@@ -114,10 +114,10 @@ async def _run_recovery_sweep() -> None:
 docs_available = settings.docs_enabled and not settings.is_production
 
 app = FastAPI(
-    title="StudyOS API",
+    title="Stadia API",
     version="0.1.0",
     description=(
-        "StudyOS API. Phase 3 adds the universal academic assignment intelligence layer: "
+        "Stadia API. Phase 3 adds the universal academic assignment intelligence layer: "
         "AI-assisted assignment classification, a structured and reviewable AssignmentAnalysis "
         "for every academic assignment type, specialized analyzers, analysis runs, evidence "
         "tracking, stale-analysis detection and a stable Phase 4 planning contract."
@@ -163,7 +163,7 @@ app.include_router(notifications_router)
 
 @app.get("/", include_in_schema=False)
 async def root() -> dict[str, str]:
-    payload: dict[str, str] = {"name": "StudyOS API"}
+    payload: dict[str, str] = {"name": "Stadia API"}
     if docs_available:
         payload["docs"] = "/docs"
     return payload

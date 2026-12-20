@@ -2,7 +2,7 @@
 
 ## 1. Executive summary
 
-Phase 12 adds a reusable memory and retrieval layer to StudyOS:
+Phase 12 adds a reusable memory and retrieval layer to Stadia:
 
 - typed, provenance-carrying academic memory with review, consent, retention,
   conflict handling and deletion;

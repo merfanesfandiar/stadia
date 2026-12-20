@@ -522,7 +522,7 @@ test("the workspace is right-to-left in Persian", async ({ page }) => {
   // frontend renders must be Persian, and the page must lay out right to left.
   await register(page);
   await page.addInitScript(() => {
-    window.localStorage.setItem("studyos.locale", "fa");
+    window.localStorage.setItem("stadia.locale", "fa");
   });
   await page.goto("/agent");
   await expect(workspace(page)).toBeVisible();

@@ -8,8 +8,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "StudyOS",
-    template: "%s | StudyOS",
+    default: "Stadia",
+    template: "%s | Stadia",
   },
   description: "Plan courses, assignments, requirements, and evaluation in one workspace.",
 };

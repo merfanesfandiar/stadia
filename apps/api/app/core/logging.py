@@ -44,4 +44,4 @@ def configure_logging(level: str = "INFO") -> None:
     root.setLevel(level.upper())
 
 
-logger = logging.getLogger("studyos")
+logger = logging.getLogger("stadia")

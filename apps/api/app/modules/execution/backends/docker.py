@@ -115,8 +115,8 @@ class DockerSandboxBackend:
                 error_message="No container image was resolved for this execution.",
             )
 
-        workdir = tempfile.mkdtemp(prefix=f"studyos-exec-{spec.job_id}-")
-        container = f"studyos-exec-{spec.job_id}"[:63]
+        workdir = tempfile.mkdtemp(prefix=f"stadia-exec-{spec.job_id}-")
+        container = f"stadia-exec-{spec.job_id}"[:63]
         started = time.monotonic()
         try:
             input_paths = self._materialise(workdir, spec)

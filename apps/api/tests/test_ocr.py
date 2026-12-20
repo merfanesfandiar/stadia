@@ -104,8 +104,8 @@ needs_tesseract = pytest.mark.skipif(
 
 @needs_tesseract
 def test_real_ocr_reads_rendered_text() -> None:
-    result = ocr.ocr_image(_png("STUDYOS REGRESSION 42"))
-    assert "STUDYOS" in result.text.upper()
+    result = ocr.ocr_image(_png("STADIA REGRESSION 42"))
+    assert "STADIA" in result.text.upper()
     assert "42" in result.text
 
 

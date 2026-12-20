@@ -110,8 +110,8 @@ export function usePlan(assignmentId: string, t: Translate) {
     function onPlanUpdated() {
       void read(assignmentId).catch(() => undefined);
     }
-    window.addEventListener("studyos:plan-updated", onPlanUpdated);
-    return () => window.removeEventListener("studyos:plan-updated", onPlanUpdated);
+    window.addEventListener("stadia:plan-updated", onPlanUpdated);
+    return () => window.removeEventListener("stadia:plan-updated", onPlanUpdated);
   }, [assignmentId, read]);
 
   /** Every mutation returns the whole plan, so the view follows the server. */

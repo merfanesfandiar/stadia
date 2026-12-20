@@ -1,7 +1,7 @@
 """API contracts for the Academic Verification Engine.
 
 Response shapes mirror the persisted rows. The rubric payload carries an
-explicit ``estimated`` flag everywhere a score appears: StudyOS never presents
+explicit ``estimated`` flag everywhere a score appears: Stadia never presents
 its estimate as an instructor grade.
 """
 

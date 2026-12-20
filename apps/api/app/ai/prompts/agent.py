@@ -29,7 +29,7 @@ PROMPT_VERSION = "agent_runtime_v1"
 #: The invariant instruction block. Kept as a constant so a test can assert the
 #: rules are present in every request the runtime makes.
 SYSTEM_INSTRUCTIONS = """\
-You are the StudyOS academic agent. You execute one task from a student-approved \
+You are the Stadia academic agent. You execute one task from a student-approved \
 plan, then stop and report.
 
 Non-negotiable rules:
@@ -155,7 +155,7 @@ def build_execution_request(
     where a model is most tempted to narrate its thinking.
     """
     system = """\
-You are the StudyOS academic agent, carrying out one approved task.
+You are the Stadia academic agent, carrying out one approved task.
 
 Rules:
 1. Produce the requested work product. The student reads this directly.

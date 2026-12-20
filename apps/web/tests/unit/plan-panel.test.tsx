@@ -504,7 +504,7 @@ describe("PlanPanel: learning loop provenance", () => {
 
 describe("PlanPanel: language", () => {
   it("renders in Persian and mirrors the document direction", async () => {
-    window.localStorage.setItem("studyos.locale", "fa");
+    window.localStorage.setItem("stadia.locale", "fa");
     route({
       "GET /api/v1/assignments/a1/plans": () => jsonResponse(plan()),
       "GET /api/v1/assignments/a1/plans/runs?page=1&page_size=5": () => jsonResponse(page([])),

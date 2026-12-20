@@ -4,7 +4,7 @@ A small, honest prediction layer over the task history the product already recor
 questions about a plan task — *how long might this take?* and *how likely is it to fail?* — and it
 does so only when the data behind the answer is real.
 
-This is deliberately not "AI everywhere". Most of StudyOS is deterministic or LLM-backed; this layer
+This is deliberately not "AI everywhere". Most of Stadia is deterministic or LLM-backed; this layer
 adds a third, narrower thing: a statistical/trained estimator with provenance, uncertainty and
 outcome tracking.
 

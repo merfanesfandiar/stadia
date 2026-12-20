@@ -665,11 +665,11 @@ describe("AgentPanel", () => {
 
   it("renders Persian labels when the locale is Persian", async () => {
     route(baseHandlers());
-    window.localStorage.setItem("studyos.locale", "fa");
+    window.localStorage.setItem("stadia.locale", "fa");
     renderWithPreferences(<AgentPanel assignmentId="a1" hasApprovedPlan />);
 
     expect(await screen.findByRole("button", { name: "ساخت اجرا" })).toBeInTheDocument();
-    window.localStorage.removeItem("studyos.locale");
+    window.localStorage.removeItem("stadia.locale");
   });
 
   it("moves between tabs with the keyboard and keeps one tab stop", async () => {
@@ -705,7 +705,7 @@ describe("AgentPanel", () => {
   });
 
   it("follows writing direction when arrowing through tabs", async () => {
-    window.localStorage.setItem("studyos.locale", "fa");
+    window.localStorage.setItem("stadia.locale", "fa");
     route(
       baseHandlers({
         [`GET ${BASE}/runs`]: () => jsonResponse({ items: [run({ status: "COMPLETED" })] }),
@@ -720,11 +720,11 @@ describe("AgentPanel", () => {
     fireEvent.keyDown(tabs[0], { key: "ArrowLeft" });
     expect(tabs[1]).toHaveAttribute("aria-selected", "true");
     expect(document.activeElement).toBe(tabs[1]);
-    window.localStorage.removeItem("studyos.locale");
+    window.localStorage.removeItem("stadia.locale");
   });
 
   it("localizes the runtime's own review question and options in Persian", async () => {
-    window.localStorage.setItem("studyos.locale", "fa");
+    window.localStorage.setItem("stadia.locale", "fa");
     const review = checkpoint({
       checkpoint_type: "REVIEW",
       question:
@@ -761,7 +761,7 @@ describe("AgentPanel", () => {
       screen.getByText(/تکرار پیش‌نویس معمولاً یعنی کار به اطلاعات بیشتری نیاز دارد/),
     ).toBeInTheDocument();
     expect(screen.queryByText(/I have drafted T1/)).not.toBeInTheDocument();
-    window.localStorage.removeItem("studyos.locale");
+    window.localStorage.removeItem("stadia.locale");
   });
 });
 

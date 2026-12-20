@@ -1,1 +1,1 @@
-"""Initial StudyOS schema."""
+"""Initial Stadia schema."""

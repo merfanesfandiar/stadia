@@ -4,7 +4,7 @@ Status: accepted
 
 ## Context
 
-StudyOS is a browser application: one origin serves the pages, and the API runs as a separate
+Stadia is a browser application: one origin serves the pages, and the API runs as a separate
 service. Phase 1 has a single web client and no third-party consumers, so the only real question was
 how to carry the authenticated identity between the browser and the API without introducing a token
 management surface that the product does not need yet.
@@ -12,7 +12,7 @@ management surface that the product does not need yet.
 ## Decision
 
 Authentication issues a short-lived JWT and delivers it in an HTTP-only cookie named
-`studyos_session`. The API is the only component that reads or writes the token. Requests are
+`stadia_session`. The API is the only component that reads or writes the token. Requests are
 authenticated by cookie; no `Authorization` header is required, and the token is never exposed to
 JavaScript.
 

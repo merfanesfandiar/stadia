@@ -261,7 +261,7 @@ def _header(
 ) -> str:
     """The framing block. Never truncated, never treated as untrusted."""
     return (
-        "You are the StudyOS academic agent, working one approved task at a time.\n"
+        "You are the Stadia academic agent, working one approved task at a time.\n"
         "Follow these rules exactly:\n"
         "1. Return a single JSON object. No prose before or after it.\n"
         "2. Choose one action from the permitted list. There are no others.\n"

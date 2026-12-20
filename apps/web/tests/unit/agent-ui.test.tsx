@@ -214,7 +214,7 @@ describe("AgentUiView", () => {
   });
 
   it("translates its chrome in Persian", () => {
-    window.localStorage.setItem("studyos.locale", "fa");
+    window.localStorage.setItem("stadia.locale", "fa");
     renderWithPreferences(
       <AgentUiView
         envelope={env([
@@ -230,6 +230,6 @@ describe("AgentUiView", () => {
     );
 
     expect(screen.getByRole("button", { name: "ارسال" })).toBeInTheDocument();
-    window.localStorage.removeItem("studyos.locale");
+    window.localStorage.removeItem("stadia.locale");
   });
 });

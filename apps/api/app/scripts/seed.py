@@ -25,8 +25,8 @@ from app.models.enums import (
     WorkspaceRole,
 )
 
-DEMO_EMAIL = "student@studyos.dev"
-DEMO_PASSWORD = "Studyos123"
+DEMO_EMAIL = "student@stadia.dev"
+DEMO_PASSWORD = "Stadia123"
 
 
 async def seed() -> None:
@@ -206,7 +206,7 @@ async def seed() -> None:
             Notification(
                 user_id=user.id,
                 type=NotificationType.INFO.value,
-                title="Welcome to StudyOS",
+                title="Welcome to Stadia",
                 message="Your demo workspace is ready with two courses and three assignments.",
             )
         )

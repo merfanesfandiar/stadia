@@ -17,8 +17,8 @@ def _settings(**overrides: object) -> Settings:
         "environment": "production",
         "secret_key": "a" * 50,
         "cookie_secure": True,
-        "cookie_name": "studyos_session",
-        "cors_origins": "https://studyos.app",
+        "cookie_name": "stadia_session",
+        "cors_origins": "https://stadia.app",
     }
     base.update(overrides)
     return Settings(_env_file=None, **base)  # type: ignore[arg-type]

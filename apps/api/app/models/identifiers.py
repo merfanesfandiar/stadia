@@ -31,11 +31,11 @@ def _instance_prefix() -> int:
     """A stable 8-bit identity for this process.
 
     Two workers must not mint indistinguishable ids inside the same ordering
-    slot. ``STUDYOS_INSTANCE_ID`` lets an orchestrator assign unique values;
+    slot. ``STADIA_INSTANCE_ID`` lets an orchestrator assign unique values;
     otherwise hostname+pid is a deterministic default that differs across the
     processes of one deployment.
     """
-    configured = os.environ.get("STUDYOS_INSTANCE_ID")
+    configured = os.environ.get("STADIA_INSTANCE_ID")
     material = configured if configured else f"{socket.gethostname()}:{os.getpid()}"
     return zlib.crc32(material.encode("utf-8")) & 0xFF
 

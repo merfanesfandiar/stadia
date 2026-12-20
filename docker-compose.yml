@@ -1,13 +1,13 @@
-name: studyos
+name: stadia
 
 services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-studyos}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-studyos}
-      POSTGRES_DB: ${POSTGRES_DB:-studyos}
+      POSTGRES_USER: ${POSTGRES_USER:-stadia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stadia}
+      POSTGRES_DB: ${POSTGRES_DB:-stadia}
     # Loopback only. The API and the migrate job reach db over the Compose
     # network; the host mapping exists purely for local tooling (psql, alembic
     # outside the stack) and must not listen on the public interfaces.
@@ -16,7 +16,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-studyos} -d ${POSTGRES_DB:-studyos}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-stadia} -d ${POSTGRES_DB:-stadia}"]
       interval: 5s
       timeout: 5s
       retries: 12
@@ -36,7 +36,7 @@ services:
       # Derived from the db service's own credentials, not from DATABASE_URL:
       # a host `.env` that points the host-run API at SQLite must not silently
       # redirect the Compose stack (and its migrate job) at a throwaway file.
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-studyos}:${POSTGRES_PASSWORD:-studyos}@db:5432/${POSTGRES_DB:-studyos}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-stadia}:${POSTGRES_PASSWORD:-stadia}@db:5432/${POSTGRES_DB:-stadia}
       # Alembic imports Settings, so the migration job needs the same signing key
       # the API requires; without it the process exits before upgrading.
       SECRET_KEY: ${SECRET_KEY:-development-only-change-this-secret}
@@ -55,13 +55,13 @@ services:
     init: true
     environment:
       ENVIRONMENT: ${ENVIRONMENT:-development}
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-studyos}:${POSTGRES_PASSWORD:-studyos}@db:5432/${POSTGRES_DB:-studyos}
-      DATABASE_ADMIN_URL: postgresql+asyncpg://${POSTGRES_USER:-studyos}:${POSTGRES_PASSWORD:-studyos}@db:5432/postgres
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-stadia}:${POSTGRES_PASSWORD:-stadia}@db:5432/${POSTGRES_DB:-stadia}
+      DATABASE_ADMIN_URL: postgresql+asyncpg://${POSTGRES_USER:-stadia}:${POSTGRES_PASSWORD:-stadia}@db:5432/postgres
       SECRET_KEY: ${SECRET_KEY:-development-only-change-this-secret}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
-      COOKIE_NAME: ${COOKIE_NAME:-studyos_session}
+      COOKIE_NAME: ${COOKIE_NAME:-stadia_session}
       UPLOAD_DIR: /app/data/uploads
       # Versioned JSON model artifacts live on their own volume so a promoted
       # model survives a container recreate. The registry stores paths relative
@@ -120,7 +120,7 @@ services:
     command: ["python", "-m", "app.modules.execution.worker"]
     environment:
       ENVIRONMENT: ${ENVIRONMENT:-development}
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-studyos}:${POSTGRES_PASSWORD:-studyos}@db:5432/${POSTGRES_DB:-studyos}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-stadia}:${POSTGRES_PASSWORD:-stadia}@db:5432/${POSTGRES_DB:-stadia}
       SECRET_KEY: ${SECRET_KEY:-development-only-change-this-secret}
       UPLOAD_DIR: /app/data/uploads
       LOG_LEVEL: ${LOG_LEVEL:-INFO}

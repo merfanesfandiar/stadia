@@ -1,6 +1,6 @@
 # Execution Isolation
 
-Phase 7 lets StudyOS *run* code. This document is the boundary for that: what may run, where it runs,
+Phase 7 lets Stadia *run* code. This document is the boundary for that: what may run, where it runs,
 what it is not allowed to reach, and why "the backend is the sandbox" is a claim that is checked
 rather than assumed.
 
@@ -171,7 +171,7 @@ python -m app.modules.execution.worker
 ```
 
 The hardened-argv unit tests need no daemon; the one live container test is skipped unless
-`STUDYOS_EXECUTION_DOCKER=1`, so the container path can be exercised deliberately on a machine that has
+`STADIA_EXECUTION_DOCKER=1`, so the container path can be exercised deliberately on a machine that has
 one.
 
 The worker needs access to the isolation backend (the Docker daemon, for the `docker` kind) and nothing
@@ -234,10 +234,10 @@ row behind; the lease sweep (`recover_stale_jobs`) reclaims jobs whose lease has
 attempt failed with `EXECUTION_WORKER_LOST`, honouring any `CANCEL_REQUESTED`. Never assume a status is
 ground truth about the infrastructure.
 
-**Finding a leaked sandbox.** Containers are named `studyos-exec-<job_id>`. To find orphans:
+**Finding a leaked sandbox.** Containers are named `stadia-exec-<job_id>`. To find orphans:
 
 ```bash
-docker ps --filter "name=studyos-exec-"
+docker ps --filter "name=stadia-exec-"
 ```
 
 Reap one with `docker rm -f <name>`; the backend's `reap` is idempotent and safe to repeat. A cleanup

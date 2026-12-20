@@ -153,7 +153,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
       cache: "no-store",
     });
   } catch {
-    throw new ApiError(0, "NETWORK_ERROR", "StudyOS could not reach the server.");
+    throw new ApiError(0, "NETWORK_ERROR", "Stadia could not reach the server.");
   }
   if (!response.ok) {
     throw await parseError(response);

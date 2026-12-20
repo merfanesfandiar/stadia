@@ -1,6 +1,6 @@
 # How to add a runtime adapter (Phase 7)
 
-A runtime adapter is the only place in StudyOS that turns a *runtime name* into a *command*. It is
+A runtime adapter is the only place in Stadia that turns a *runtime name* into a *command*. It is
 where the security argument for code execution actually lives: a client submits an `execution_type`
 and source files, and the adapter — trusted, static, versioned code — decides the image, the compile
 step and the argv. There is no request field for a binary, a flag or a path, so "run untrusted code"
@@ -95,7 +95,7 @@ make a runtime work; bake the dependencies into the image (see the dependency se
 - **Unit (always):** assert the exact argv the adapter builds, and that an unknown type or a missing
   entrypoint is refused. Follow `tests/test_execution_sandbox.py::test_the_adapter_registry_pins_images_and_refuses_unknown_types`.
 - **Live (opt-in):** add a representative run to `tests/test_execution_docker_live.py`, gated on
-  `STUDYOS_EXECUTION_DOCKER=1`. A runtime is not "supported" until a real container has run it; say so
+  `STADIA_EXECUTION_DOCKER=1`. A runtime is not "supported" until a real container has run it; say so
   in the phase report until then.
 
 ## Checklist

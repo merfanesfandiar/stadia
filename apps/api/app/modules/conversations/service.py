@@ -37,7 +37,7 @@ from app.models import (
 )
 from app.models.enums import ConversationRole, ConversationStatus, MessageKind
 
-logger = logging.getLogger("studyos")
+logger = logging.getLogger("stadia")
 
 PREVIEW_MAX = 300
 MAX_EDIT_HISTORY = 10

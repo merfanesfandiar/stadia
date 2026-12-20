@@ -77,11 +77,11 @@ describe("AuthForm login", () => {
   it("signs in with the submitted credentials and redirects to the dashboard", async () => {
     renderWithPreferences(<AuthForm mode="login" />);
 
-    fill(/email address/i, "erfan@studyos.dev");
+    fill(/email address/i, "erfan@stadia.dev");
     fill(/password/i, "Passw0rd!");
     clickSubmit(/^Sign in$/);
 
-    await waitFor(() => expect(auth.login).toHaveBeenCalledWith("erfan@studyos.dev", "Passw0rd!"));
+    await waitFor(() => expect(auth.login).toHaveBeenCalledWith("erfan@stadia.dev", "Passw0rd!"));
     expect(auth.register).not.toHaveBeenCalled();
     expect(router.replace).toHaveBeenCalledWith("/dashboard");
     expect(router.refresh).toHaveBeenCalled();
@@ -92,7 +92,7 @@ describe("AuthForm login", () => {
     auth.login.mockReturnValue(pending.promise);
     renderWithPreferences(<AuthForm mode="login" />);
 
-    fill(/email address/i, "erfan@studyos.dev");
+    fill(/email address/i, "erfan@stadia.dev");
     fill(/password/i, "Passw0rd!");
     clickSubmit(/^Sign in$/);
 
@@ -108,7 +108,7 @@ describe("AuthForm login", () => {
     );
     renderWithPreferences(<AuthForm mode="login" />);
 
-    fill(/email address/i, "erfan@studyos.dev");
+    fill(/email address/i, "erfan@stadia.dev");
     fill(/password/i, "nope-nope");
     clickSubmit(/^Sign in$/);
 
@@ -121,7 +121,7 @@ describe("AuthForm login", () => {
     auth.login.mockRejectedValue(new Error("boom"));
     renderWithPreferences(<AuthForm mode="login" />);
 
-    fill(/email address/i, "erfan@studyos.dev");
+    fill(/email address/i, "erfan@stadia.dev");
     fill(/password/i, "Passw0rd!");
     submit();
 
@@ -134,7 +134,7 @@ describe("AuthForm login", () => {
     auth.login.mockResolvedValueOnce(undefined);
     renderWithPreferences(<AuthForm mode="login" />);
 
-    fill(/email address/i, "erfan@studyos.dev");
+    fill(/email address/i, "erfan@stadia.dev");
     fill(/password/i, "Passw0rd!");
 
     submit();
@@ -159,12 +159,12 @@ describe("AuthForm register", () => {
     renderWithPreferences(<AuthForm mode="register" />);
 
     fill(/full name/i, "Erfan R.");
-    fill(/email address/i, "erfan@studyos.dev");
+    fill(/email address/i, "erfan@stadia.dev");
     fill(/password/i, "Passw0rd!");
     clickSubmit(/^Create account$/);
 
     await waitFor(() =>
-      expect(auth.register).toHaveBeenCalledWith("Erfan R.", "erfan@studyos.dev", "Passw0rd!"),
+      expect(auth.register).toHaveBeenCalledWith("Erfan R.", "erfan@stadia.dev", "Passw0rd!"),
     );
     expect(auth.login).not.toHaveBeenCalled();
     expect(router.replace).toHaveBeenCalledWith("/dashboard");
@@ -186,7 +186,7 @@ describe("AuthForm register", () => {
     renderWithPreferences(<AuthForm mode="register" />);
 
     fill(/full name/i, "Erfan R.");
-    fill(/email address/i, "erfan@studyos.dev");
+    fill(/email address/i, "erfan@stadia.dev");
     fill(/password/i, "Passw0rd!");
     submit();
 

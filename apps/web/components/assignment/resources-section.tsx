@@ -40,7 +40,7 @@ async function pollIngestion(
   }
 }
 
-/** Uploaded evidence. StudyOS stores and serves it; it does not interpret it. */
+/** Uploaded evidence. Stadia stores and serves it; it does not interpret it. */
 export function ResourcesSection({
   specification,
   onChanged,

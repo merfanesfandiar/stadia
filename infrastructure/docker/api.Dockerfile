@@ -20,17 +20,17 @@ COPY apps/api/requirements.txt ./requirements.txt
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
 COPY apps/api ./
-COPY infrastructure/docker/api-entrypoint.sh /usr/local/bin/studyos-api-entrypoint
+COPY infrastructure/docker/api-entrypoint.sh /usr/local/bin/stadia-api-entrypoint
 
-RUN chmod +x /usr/local/bin/studyos-api-entrypoint \
-    && addgroup --system studyos \
-    && adduser --system --ingroup studyos studyos \
+RUN chmod +x /usr/local/bin/stadia-api-entrypoint \
+    && addgroup --system stadia \
+    && adduser --system --ingroup stadia stadia \
     && mkdir -p /app/data/uploads \
-    && chown -R studyos:studyos /app
+    && chown -R stadia:stadia /app
 
-USER studyos
+USER stadia
 
 EXPOSE 8000
 
-ENTRYPOINT ["studyos-api-entrypoint"]
+ENTRYPOINT ["stadia-api-entrypoint"]
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

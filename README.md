@@ -1,6 +1,6 @@
-# StudyOS
+# Stadia
 
-StudyOS is a workspace for students who juggle multiple courses and assignment briefs. It turns a
+Stadia is a workspace for students who juggle multiple courses and assignment briefs. It turns a
 scattered pile of PDFs and notes into one structured plan: courses, assignments, requirements,
 dependencies, constraints, grading criteria, and reference documents in a single private workspace, and
 it tells you when a brief is specific enough to act on.
@@ -64,7 +64,7 @@ so replicas cannot race each other on the schema. To load demo content after the
 docker compose run --rm api python -m app.scripts.seed
 ```
 
-Demo credentials: `student@studyos.dev` / `Studyos123`.
+Demo credentials: `student@stadia.dev` / `Stadia123`.
 
 To stop the stack and delete all data:
 
@@ -92,7 +92,7 @@ npm run dev
 ```
 
 PostgreSQL must be reachable. Either run `docker compose up -d db` or point `DATABASE_URL` at your own
-instance. To work without a database server, set `DATABASE_URL=sqlite+aiosqlite:///./studyos.db` and run
+instance. To work without a database server, set `DATABASE_URL=sqlite+aiosqlite:///./stadia.db` and run
 `alembic upgrade head` as shown; the same migrations build the SQLite schema.
 
 > Local hostnames must match. Serve the web app and call the API through the same host
@@ -149,13 +149,13 @@ Copy `.env.example` to `.env`. Every value has a working default for local devel
 | Variable                        | Default                                            | Purpose                              |
 | ------------------------------- | -------------------------------------------------- | ------------------------------------ |
 | `ENVIRONMENT`                   | `development`                                      | Runtime environment label            |
-| `DATABASE_URL`                  | `postgresql+asyncpg://studyos:studyos@db:5432/studyos` | Async SQLAlchemy URL           |
-| `DATABASE_ADMIN_URL`            | `postgresql+asyncpg://studyos:studyos@db:5432/postgres` | Maintenance URL                 |
+| `DATABASE_URL`                  | `postgresql+asyncpg://stadia:stadia@db:5432/stadia` | Async SQLAlchemy URL           |
+| `DATABASE_ADMIN_URL`            | `postgresql+asyncpg://stadia:stadia@db:5432/postgres` | Maintenance URL                 |
 | `SECRET_KEY`                    | development placeholder                            | JWT signing key, change in production |
 | `ACCESS_TOKEN_EXPIRE_MINUTES`   | `30`                                               | Session lifetime                     |
 | `CORS_ORIGINS`                  | `http://localhost:3000`                            | Comma-separated allowed origins      |
 | `COOKIE_SECURE`                 | `false`                                            | Set to `true` behind HTTPS           |
-| `COOKIE_NAME`                   | `studyos_session`                                  | Session cookie name                  |
+| `COOKIE_NAME`                   | `stadia_session`                                  | Session cookie name                  |
 | `MAX_UPLOAD_SIZE`               | `10485760`                                         | Upload ceiling in bytes              |
 | `LOG_LEVEL`                     | `INFO`                                             | Log level                            |
 | `SERVER_DOCS_ENABLED`           | `true`                                             | Serve `/docs`; hard-off in production |

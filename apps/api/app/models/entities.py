@@ -467,7 +467,7 @@ class Technology(TimestampMixin, Base):
     """Workspace-scoped technology, reused across assignments.
 
     Deliberately not a global marketplace: technologies are normalised inside a
-    workspace so assignment specifications stay portable without StudyOS owning a
+    workspace so assignment specifications stay portable without Stadia owning a
     public technology database.
     """
 

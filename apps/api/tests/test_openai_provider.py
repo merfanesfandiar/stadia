@@ -41,7 +41,7 @@ def provider_with(handler: Any, **overrides: Any) -> OpenAIProvider:
     """A provider wired to a mock transport instead of the network."""
     settings: dict[str, Any] = {
         "api_key": "test-key",
-        "model": "studyos-test",
+        "model": "stadia-test",
         "base_url": BASE_URL,
         "transport": httpx.MockTransport(handler),
     }
@@ -51,7 +51,7 @@ def provider_with(handler: Any, **overrides: Any) -> OpenAIProvider:
 
 def chat_completion(content: str, **overrides: Any) -> dict[str, Any]:
     payload: dict[str, Any] = {
-        "model": "studyos-test-2026",
+        "model": "stadia-test-2026",
         "choices": [{"message": {"role": "assistant", "content": content}}],
         "usage": {"prompt_tokens": 120, "completion_tokens": 340, "total_tokens": 460},
     }
@@ -81,7 +81,7 @@ async def test_sends_the_request_and_reads_the_completion() -> None:
     assert captured["auth"] == "Bearer test-key"
     # The model is asked for JSON explicitly, not hoped for.
     assert captured["body"]["response_format"] == {"type": "json_object"}
-    assert captured["body"]["model"] == "studyos-test"
+    assert captured["body"]["model"] == "stadia-test"
     assert captured["body"]["temperature"] == 0.2
     assert [message["role"] for message in captured["body"]["messages"]] == ["system", "user"]
     assert response.content == '{"summary": "ok"}'
@@ -220,7 +220,7 @@ async def test_the_reported_model_falls_back_to_the_configured_one() -> None:
 
     response = await provider_with(json_handler(payload)).complete(build_request())
 
-    assert response.model == "studyos-test"
+    assert response.model == "stadia-test"
 
 
 async def test_the_base_url_is_normalised() -> None:

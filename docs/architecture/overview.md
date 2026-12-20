@@ -2,7 +2,7 @@
 
 ## Shape
 
-StudyOS is a modular monolith: one FastAPI service and one Next.js application, plus
+Stadia is a modular monolith: one FastAPI service and one Next.js application, plus
 PostgreSQL and a filesystem volume. The backend is organized by domain module, not by technical
 layer, so a feature can be read end to end in one directory.
 

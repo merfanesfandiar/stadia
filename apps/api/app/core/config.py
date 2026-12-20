@@ -25,10 +25,10 @@ _INSECURE_COOKIE_NAMES = frozenset({"session", "sessionid", "session_id", "sid",
 
 
 class Settings(BaseSettings):
-    app_name: str = "StudyOS API"
+    app_name: str = "Stadia API"
     environment: Literal["development", "test", "staging", "production"] = "development"
-    database_url: str = "postgresql+asyncpg://studyos:studyos@localhost:5432/studyos"
-    database_admin_url: str = "postgresql+asyncpg://studyos:studyos@localhost:5432/postgres"
+    database_url: str = "postgresql+asyncpg://stadia:stadia@localhost:5432/stadia"
+    database_admin_url: str = "postgresql+asyncpg://stadia:stadia@localhost:5432/postgres"
     #: Token signing key. There is deliberately no usable default: a shipped
     #: secret means anyone who reads the repository can mint a session for any
     #: user, so production refuses to start without an explicit value.
@@ -36,7 +36,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = Field(default=30, ge=5, le=1440)
     cors_origins: str = "http://localhost:3000"
     cookie_secure: bool = False
-    cookie_name: str = "studyos_session"
+    cookie_name: str = "stadia_session"
     upload_dir: Path = Path("./data/uploads")
     max_upload_size: int = Field(default=10 * 1024 * 1024, ge=1024, le=100 * 1024 * 1024)
     log_level: str = "INFO"

@@ -16,7 +16,7 @@
 import type { Locale } from "./locales";
 
 export const en = {
-  "app.name": "StudyOS",
+  "app.name": "Stadia",
   "app.tagline": "Plan courses, assignments, requirements, and evaluation in one workspace.",
   "app.skipToContent": "Skip to content",
 
@@ -311,7 +311,7 @@ export const en = {
   "analysis.analyzing": "Analyzing…",
   "analysis.analyzeThis": "Analyze this assignment",
   "analysis.disclaimer": "Analysis is generated, not authoritative. Your specification stays the source of truth, and {provider} produced this with prompt {version}.",
-  "error.network": "StudyOS could not reach the server.",
+  "error.network": "Stadia could not reach the server.",
   "specification.loadFailed": "Could not load the specification.",
   "analysis.loadFailed": "Could not load the analysis.",
   "analysis.generateFailed": "The analysis could not be generated.",
@@ -650,7 +650,7 @@ export const en = {
   "common.overall": "Overall",
 
   "auth.headline": "Turn assignments into a plan you can execute.",
-  "auth.pitch": "StudyOS keeps requirements, constraints, and deliverables tied to a reviewable plan, with a governed agent that only moves when you ask or approve.",
+  "auth.pitch": "Stadia keeps requirements, constraints, and deliverables tied to a reviewable plan, with a governed agent that only moves when you ask or approve.",
   "auth.eyebrow": "AI academic workspace",
   "auth.createTitle": "Create your workspace",
   "auth.welcomeTitle": "Sign in",
@@ -1176,7 +1176,7 @@ export const en = {
   "verification.verdictLabel": "Verdict: {verdict}",
   "verification.completion": "{percent}% of applicable checks verified.",
   "verification.estimateNote":
-    "This is StudyOS's own verification, not an instructor grade.",
+    "This is Stadia's own verification, not an instructor grade.",
   "verification.requirements": "Requirement compliance",
   "verification.findings": "Findings",
   "verification.recommendation": "Suggested fix",
@@ -1976,7 +1976,7 @@ export const fa: Catalogue = {
   "common.overall": "کلی",
 
   "auth.headline": "تکالیف را به برنامه‌ای اجرایی تبدیل کنید.",
-  "auth.pitch": "StudyOS نیازمندی‌ها، محدودیت‌ها و تحویل‌دادنی‌ها را به یک برنامهٔ قابل بازبینی پیوند می‌دهد و عامل هوشمند تنها با درخواست یا تأیید شما حرکت می‌کند.",
+  "auth.pitch": "Stadia نیازمندی‌ها، محدودیت‌ها و تحویل‌دادنی‌ها را به یک برنامهٔ قابل بازبینی پیوند می‌دهد و عامل هوشمند تنها با درخواست یا تأیید شما حرکت می‌کند.",
   "auth.eyebrow": "فضای کاری آکادمیک با هوش مصنوعی",
   "auth.createTitle": "ایجاد فضای کاری",
   "auth.welcomeTitle": "ورود",

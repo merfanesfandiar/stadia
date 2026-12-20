@@ -279,12 +279,12 @@ The suite grew by the Phase 7 tests:
   permission, and delegation refuses without an agent, refuses an empty or oversized task, and returns
   the mock's success or partial result.
 - `tests/test_execution_docker_live.py` — one real-container test, skipped unless
-  `STUDYOS_EXECUTION_DOCKER=1`.
+  `STADIA_EXECUTION_DOCKER=1`.
 
 ## What was not verified
 
 - **No real container was run.** The Docker daemon was not available, so the hardened argv is
-  asserted and the live test is gated behind `STUDYOS_EXECUTION_DOCKER=1`; the container path itself
+  asserted and the live test is gated behind `STADIA_EXECUTION_DOCKER=1`; the container path itself
   is unexercised here.
 - **PostgreSQL was not available.** The whole suite ran on SQLite, so the partial-unique index and the
   row-locking claim path are correct in the schema but unexercised against a real engine.
@@ -315,7 +315,7 @@ explicit so none is mistaken for done:
   request has ever reached a real OpenCode (or other) agent, because none was available to reach.
 - **Java, C++ and Python have not run in a real container.** The adapters, their argv and their plans
   are unit-tested, but "execution works in an isolated environment" is unproven until the live test
-  (`STUDYOS_EXECUTION_DOCKER=1`) has actually run.
+  (`STADIA_EXECUTION_DOCKER=1`) has actually run.
 - **No real model drove the sandboxed or delegation tools.** They were exercised through a fake
   gateway and the deterministic mock, not through a provider deciding to call them.
 

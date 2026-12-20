@@ -4,7 +4,7 @@ Works with any endpoint that implements the ``/chat/completions`` contract. The
 domain layer never imports this module directly; only the provider factory does.
 
 The model is asked for a JSON object. If a model ignores that and wraps the JSON
-in prose, the parser rejects it rather than guessing: StudyOS never trusts raw
+in prose, the parser rejects it rather than guessing: Stadia never trusts raw
 model output.
 """
 

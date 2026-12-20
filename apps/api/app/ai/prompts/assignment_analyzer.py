@@ -18,7 +18,7 @@ from app.schemas.analysis import AnalyzerOutput
 PROMPT_VERSION = "assignment_analyzer_v1"
 
 SYSTEM_INSTRUCTIONS = (
-    "You are StudyOS's universal academic assignment analyzer. You analyze "
+    "You are Stadia's universal academic assignment analyzer. You analyze "
     "university assignments of every kind: mathematical proofs, problem sets, "
     "programming, essays, research papers, literature reviews, lab reports, data "
     "analysis, presentations, reading, language, design and group work.\n\n"

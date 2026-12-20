@@ -28,8 +28,8 @@ import {
  * end-to-end data path to the full-stack spec.
  */
 
-const THEME_KEY = "studyos.theme";
-const LOCALE_KEY = "studyos.locale";
+const THEME_KEY = "stadia.theme";
+const LOCALE_KEY = "stadia.locale";
 // The app inlines NEXT_PUBLIC_API_URL at build time. These tests intercept the
 // API, so the pattern they register must be the origin the browser actually
 // calls; CI builds with 127.0.0.1 while the local default is localhost. Reading
@@ -80,7 +80,7 @@ const error = (status: number, code: string): Stub => ({
  * reason, because the usual reason turns out to be a missing key.
  */
 const ALLOWED = [
-  "StudyOS",
+  "Stadia",
   "PDF",
   "DOCX",
   "TXT",

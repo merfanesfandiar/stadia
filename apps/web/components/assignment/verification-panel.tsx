@@ -14,7 +14,7 @@ import {
  * The verification panel.
  *
  * Phase 10's honesty rules are rendered, not hidden: the verdict is labelled as
- * StudyOS's own estimate (never an instructor grade), unverified areas are
+ * Stadia's own estimate (never an instructor grade), unverified areas are
  * listed alongside failures, and every finding says which validator produced
  * it and whether it is heuristic.
  */
@@ -155,7 +155,7 @@ export function VerificationPanel({ assignmentId }: { assignmentId: string }) {
       setReplanNotice(t("verification.replanDone"));
       // The plan panel is a sibling; it listens for this rather than both
       // components owning a copy of the plan.
-      window.dispatchEvent(new Event("studyos:plan-updated"));
+      window.dispatchEvent(new Event("stadia:plan-updated"));
     } catch {
       setState((previous) => ({
         ...previous,

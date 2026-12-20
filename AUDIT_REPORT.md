@@ -1,4 +1,4 @@
-# StudyOS Audit — Final Report
+# Stadia Audit — Final Report
 
 **Date:** 2026-11-10
 **Scope:** API (`apps/api`), web (`apps/web`), agent runtime/observability, i18n, and the UI surfaces exercised by a student.

@@ -8,7 +8,7 @@ dropped capabilities, ``no-new-privileges``, an unprivileged user and a bound
 memory/CPU/PID limit.
 
 A daemon is not required, because the runner is injected. Where a daemon exists,
-``STUDYOS_EXECUTION_DOCKER=1`` runs a real container through
+``STADIA_EXECUTION_DOCKER=1`` runs a real container through
 ``test_execution_docker_live.py``; this file is the part that always runs.
 """
 

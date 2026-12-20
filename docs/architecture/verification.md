@@ -1,7 +1,7 @@
 # Academic Verification Engine (Phase 10)
 
 The verification engine answers a different question from everything else in
-StudyOS: not *can the agent produce academic work?* but *why should that work be
+Stadia: not *can the agent produce academic work?* but *why should that work be
 trusted?* It evaluates produced artifacts with deterministic checks first, and
 is explicit about everything it could not check.
 

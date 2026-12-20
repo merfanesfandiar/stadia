@@ -12,8 +12,8 @@ class RegisterRequest(BaseModel):
         json_schema_extra={
             "example": {
                 "name": "Alex Student",
-                "email": "student@studyos.dev",
-                "password": "Studyos123",
+                "email": "student@stadia.dev",
+                "password": "Stadia123",
             }
         }
     )
@@ -44,7 +44,7 @@ class RegisterRequest(BaseModel):
 
 class LoginRequest(BaseModel):
     model_config = ConfigDict(
-        json_schema_extra={"example": {"email": "student@studyos.dev", "password": "Studyos123"}}
+        json_schema_extra={"example": {"email": "student@stadia.dev", "password": "Stadia123"}}
     )
 
     email: EmailStr
@@ -59,7 +59,7 @@ class UserResponse(APIModel):
             "example": {
                 "id": "6f1c1f7e-0f6d-4a2a-9d1a-4a2f7b1c9d33",
                 "name": "Alex Student",
-                "email": "student@studyos.dev",
+                "email": "student@stadia.dev",
                 "created_at": "2026-01-05T09:15:00Z",
                 "updated_at": "2026-01-05T09:15:00Z",
             }
